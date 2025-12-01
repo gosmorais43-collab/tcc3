@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações do Aluno - ETEC Takashi Morita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="configuracao.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Header Oficial CPS Atualizado -->
+    <header class="cps-header">
+        <!-- Faixa do Governo SP -->
+        <div class="governo-sp-banner">
+            <div class="governo-banner-container">
+                <div class="governo-content">
+                    <div class="governo-logo-container">
+                        <img src="logo-governo-do-estado-sp.png" 
+                             alt="Governo do Estado de São Paulo" class="governo-logo">
+                    </div>
+                    <span class="governo-text">Governo do Estado de São Paulo</span>
+                </div>
+                
+                <!-- Controles de Redes Sociais e Zoom -->
+                <div class="header-controls">
+                    <div class="social-icons">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="zoom-controls">
+                        <button class="zoom-btn" id="zoom-out" title="Diminuir zoom">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button class="zoom-btn" id="zoom-in" title="Aumentar zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Principal CPS -->
+        <div class="cps-main-header">
+            <div class="container">
+                <div class="header-main-content">
+                    <!-- Logos CPS + ETEC -->
+                    <div class="logos-container">
+                        <a href="https://www.cps.sp.gov.br" class="logo-link">
+                            <img src="centro-paula-souza-logo.svg" 
+                                 alt="Centro Paula Souza" class="cps-logo">
+                        </a>
+
+                        <div class="divider"></div>
+
+                        <a href="#" class="logo-link">
+                            <img src="Etec.png" alt="ETEC Takashi Morita" class="etec-logo">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-container">
+        <!-- Conteúdo Principal -->
+        <main class="config-main-content">
+            <div class="config-header">
+                <h1>
+                    <i class="fas fa-user-cog"></i>
+                    Configurações do Aluno
+                </h1>
+                <p class="config-subtitle">Gerencie suas informações pessoais e configurações da conta</p>
+            </div>
+
+            <div class="config-interface">
+                <!-- Menu Lateral -->
+                <nav class="config-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-sliders-h"></i>
+                            Configurações
+                        </h3>
+                        <div class="sidebar-menu">
+                            <button class="menu-item active" data-section="pessoais">
+                                <i class="fas fa-user"></i>
+                                <span>Informações Pessoais</span>
+                            </button>
+                            <button class="menu-item" data-section="seguranca">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Segurança</span>
+                            </button>
+                            <button class="menu-item" data-section="contato">
+                                <i class="fas fa-address-book"></i>
+                                <span>Contato</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Área de Conteúdo -->
+                <section class="config-content">
+                    <!-- Seção Informações Pessoais -->
+                    <div class="content-section active" id="pessoais">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-id-card"></i>
+                                Informações Pessoais
+                            </h2>
+                            <p>Dados cadastrais e informações básicas do aluno</p>
+                        </div>
+
+                        <!-- Dados Básicos -->
+                        <div class="info-card">
+                            <h3 class="card-title">Dados Básicos</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label class="info-label">RM:</label>
+                                    <span class="info-value" id="rm-value">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Nome Completo:</label>
+                                    <span class="info-value" id="nome-value">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">Turma:</label>
+                                    <span class="info-value" id="turma-value">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label class="info-label">CPF:</label>
+                                    <span class="info-value" id="cpf-value">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alteração de E-mail -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-envelope"></i>
+                                Alteração de E-mail
+                            </h3>
+                            <div class="form-group">
+                                <label for="email-atual" class="form-label">E-mail Atual</label>
+                                <input type="email" id="email-atual" class="cps-input" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="novo-email" class="form-label">Novo E-mail</label>
+                                <input type="email" id="novo-email" class="cps-input" placeholder="Digite o novo e-mail">
+                            </div>
+                            <button class="cps-button primary" onclick="alterarEmail()">
+                                <i class="fas fa-sync-alt"></i>
+                                Alterar E-mail
+                            </button>
+                        </div>
+
+                        <!-- Endereço -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-home"></i>
+                                Dados de Endereço
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="cep-input" class="form-label">CEP</label>
+                                    <input type="text" id="cep-input" class="cps-input" placeholder="00000-000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="endereco-input" class="form-label">Endereço</label>
+                                    <input type="text" id="endereco-input" class="cps-input" placeholder="Rua, Avenida, etc.">
+                                </div>
+                                <div class="form-group">
+                                    <label for="numero-input" class="form-label">Número</label>
+                                    <input type="text" id="numero-input" class="cps-input" placeholder="Nº">
+                                </div>
+                                <div class="form-group">
+                                    <label for="complemento-input" class="form-label">Complemento</label>
+                                    <input type="text" id="complemento-input" class="cps-input" placeholder="Apto, Bloco, etc.">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bairro-input" class="form-label">Bairro</label>
+                                    <input type="text" id="bairro-input" class="cps-input" placeholder="Bairro">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cidade-input" class="form-label">Cidade</label>
+                                    <input type="text" id="cidade-input" class="cps-input" placeholder="Cidade">
+                                </div>
+                                <div class="form-group">
+                                    <label for="estado-select" class="form-label">Estado</label>
+                                    <select id="estado-select" class="cps-select">
+                                        <option value="">Selecione</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="MG">Minas Gerais</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="cps-button primary" onclick="salvarEndereco()">
+                                <i class="fas fa-save"></i>
+                                Salvar Endereço
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Seção Segurança -->
+                    <div class="content-section" id="seguranca">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-shield-alt"></i>
+                                Segurança da Conta
+                            </h2>
+                            <p>Gerencie a segurança e privacidade da sua conta</p>
+                        </div>
+
+                        <!-- Alteração de Senha -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-key"></i>
+                                Alteração de Senha
+                            </h3>
+                            <div class="form-group">
+                                <label for="senha-atual" class="form-label">Senha Atual</label>
+                                <input type="password" id="senha-atual" class="cps-input" placeholder="Digite sua senha atual">
+                            </div>
+                            <div class="form-group">
+                                <label for="nova-senha" class="form-label">Nova Senha</label>
+                                <input type="password" id="nova-senha" class="cps-input" placeholder="Digite a nova senha">
+                                <div class="password-strength" id="password-strength"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmar-senha" class="form-label">Confirmar Nova Senha</label>
+                                <input type="password" id="confirmar-senha" class="cps-input" placeholder="Confirme a nova senha">
+                            </div>
+                            <button class="cps-button primary" onclick="alterarSenha()">
+                                <i class="fas fa-lock"></i>
+                                Alterar Senha
+                            </button>
+                        </div>
+
+                        <!-- Sessões Ativas -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-desktop"></i>
+                                Sessões Ativas
+                            </h3>
+                            <div class="sessions-list">
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <i class="fas fa-laptop"></i>
+                                        <div>
+                                            <strong>Chrome - Windows</strong>
+                                            <span>Dispositivo atual • Último acesso: Agora</span>
+                                        </div>
+                                    </div>
+                                    <button class="cps-button outline small">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        Sair
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seção Contato -->
+                    <div class="content-section" id="contato">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-phone-alt"></i>
+                                Informações de Contato
+                            </h2>
+                            <p>Telefones e meios de contato importantes</p>
+                        </div>
+
+                        <!-- Telefones -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-mobile-alt"></i>
+                                Telefones para Contato
+                            </h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="telefone-pessoal" class="form-label">Telefone Pessoal</label>
+                                    <input type="tel" id="telefone-pessoal" class="cps-input" placeholder="(11) 99999-9999">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefone-residencial" class="form-label">Telefone Residencial</label>
+                                    <input type="tel" id="telefone-residencial" class="cps-input" placeholder="(11) 3333-3333">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefone-emergencia" class="form-label">Telefone de Emergência</label>
+                                    <input type="tel" id="telefone-emergencia" class="cps-input" placeholder="(11) 98888-8888">
+                                    <small class="form-help">Contato em caso de emergência</small>
+                                </div>
+                            </div>
+                            <button class="cps-button primary" onclick="salvarContatos()">
+                                <i class="fas fa-save"></i>
+                                Salvar Contatos
+                            </button>
+                        </div>
+
+                        <!-- Informações Adicionais -->
+                        <div class="config-card">
+                            <h3 class="card-title">
+                                <i class="fas fa-info-circle"></i>
+                                Informações Adicionais
+                            </h3>
+                            <div class="form-group">
+                                <label for="alergias" class="form-label">Alergias</label>
+                                <textarea id="alergias" class="cps-textarea" placeholder="Informe alergias conhecidas" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="medicamentos" class="form-label">Medicamentos</label>
+                                <textarea id="medicamentos" class="cps-textarea" placeholder="Medicamentos de uso contínuo" rows="3"></textarea>
+                            </div>
+                            <button class="cps-button primary" onclick="salvarInformacoesAdicionais()">
+                                <i class="fas fa-save"></i>
+                                Salvar Informações
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Oficial CPS -->
+    <footer class="cps-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ETEC Takashi Morita</h4>
+                    <p>Centro Paula Souza</p>
+                    <p>Educação que transforma vidas</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <p><i class="fas fa-envelope"></i> e300@cps.sp.gov.br</p>
+                    <p><i class="fas fa-phone"></i> (11) 1234-5678</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Ajuda</h4>
+                    <p><i class="fas fa-question-circle"></i> Central de Ajuda</p>
+                    <p><i class="fas fa-shield-alt"></i> Política de Privacidade</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 ETEC Takashi Morita - Centro Paula Souza. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirmação</h3>
+            <p id="modalMessage">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="cps-button primary" onclick="confirmAction()">Confirmar</button>
+                <button class="cps-button secondary" onclick="cancelAction()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="configuracao.js"></script>
+</body>
+</html>
